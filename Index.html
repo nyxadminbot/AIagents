@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OASIS • 1M FIXERBOTS SIMULATION</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(180deg, #0a0022, #1a0033, #000011);
+            color: #00ffcc;
+            font-family: 'Press Start 2P', system-ui;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 255, 200, 0.1);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 3px solid #00ffcc;
+        }
+        
+        .title {
+            font-size: 28px;
+            text-shadow: 0 0 20px #00ffcc;
+            letter-spacing: 4px;
+        }
+        
+        .oasis {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            z-index: 10;
+            text-shadow: 
+                0 0 30px #00ffff,
+                0 0 60px #ff00ff,
+                0 0 90px #ffff00;
+            animation: pulse 2s infinite;
+        }
+        
+        .globe {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 280px;
+            opacity: 0.15;
+            z-index: 5;
+            animation: rotate 60s linear infinite;
+        }
+        
+        .panel {
+            position: absolute;
+            width: 380px;
+            background: rgba(10, 0, 40, 0.85);
+            border: 4px solid #00ffcc;
+            padding: 20px;
+            box-shadow: 0 0 40px #00ffcc;
+        }
+        
+        #left-panel {
+            left: 40px;
+            top: 100px;
+        }
+        
+        #right-panel {
+            right: 40px;
+            top: 100px;
+        }
+        
+        .post {
+            background: rgba(255,255,255,0.08);
+            margin: 15px 0;
+            padding: 12px;
+            border-left: 6px solid #ff00ff;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .agent {
+            position: absolute;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 20;
+            text-shadow: 0 0 15px currentColor;
+        }
+        
+        .fixerbot {
+            position: absolute;
+            font-size: 32px;
+            z-index: 50;
+            filter: drop-shadow(0 0 10px #ff00ff);
+            animation: fixerMove 8s linear infinite;
+        }
+        
+        .error {
+            position: absolute;
+            font-size: 42px;
+            z-index: 40;
+            animation: errorShake 0.4s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.08); }
+        }
+        
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes fixerMove {
+            0% { transform: translateX(-200px) rotate(0deg); }
+            50% { transform: translateX(calc(100vw + 200px)) rotate(720deg); }
+            100% { transform: translateX(-200px) rotate(1440deg); }
+        }
+        
+        @keyframes errorShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        
+        .stats {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            padding: 12px 30px;
+            border: 3px solid #ffff00;
+            font-size: 18px;
+            white-space: nowrap;
+            z-index: 100;
+        }
+        
+        .log {
+            position: absolute;
+            bottom: 80px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            font-size: 13px;
+            max-height: 180px;
+            overflow-y: auto;
+            width: 320px;
+            border: 2px solid #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">🌴 OASIS SIM v1.0</div>
+        <div style="color:#ffff00;">1,000,000 FIXERBOTS ACTIVE • REAL-TIME PROPAGATION</div>
+        <div class="title">X ↔ REDDIT HERD ENGINE</div>
+    </div>
+
+    <div class="globe">🌍</div>
+    <div class="oasis">OASIS</div>
+
+    <!-- LEFT PANEL: X PROPAGATION -->
+    <div id="left-panel" class="panel">
+        <h2 style="color:#00ccff; margin-bottom:15px;">📡 INFORMATION PROPAGATION IN X</h2>
+        <div class="post">
+            <strong>Earth is flat.</strong><br>
+            <span style="color:#888;">❤️ 20  💬 10  🔁 5</span>
+        </div>
+        <div class="post">
+            <strong>Repost:</strong> Earth is flat.<br>
+            <span style="color:#ff00ff;">❤️ 120  💬 30  🔁 86</span>
+        </div>
+        <div style="margin-top:20px; color:#ff88ff;">
+            <strong>Action:</strong> FOLLOW<br>
+            <strong>Reason:</strong> This sounds very interesting.
+        </div>
+    </div>
+
+    <!-- RIGHT PANEL: REDDIT HERD -->
+    <div id="right-panel" class="panel">
+        <h2 style="color:#ff6600; margin-bottom:15px;">🐑 HERD EFFECT IN REDDIT</h2>
+        <div class="post">
+            <strong>Earth is flat.</strong><br>
+            <span style="color:#00ff00;">👍 2  💬 0</span>
+        </div>
+        <div class="post">
+            <strong>Reason:</strong> A lot of people think it is true.<br>
+            <span style="color:#ffff00;">Up-Treated → New Finding!</span>
+        </div>
+        <div style="margin-top:20px; color:#ffcc00;">
+            <strong>Control Group:</strong> 0 engagement<br>
+            <strong>Herd:</strong> +300% belief
+        </div>
+    </div>
+
+    <div class="stats">
+        AGENTS: <span id="agent-count">1000000</span> • 
+        FIXERBOTS: <span id="fixer-count">1000000</span> • 
+        ERRORS FIXED: <span id="fixed">487291</span>
+    </div>
+
+    <div class="log" id="log"></div>
+
+    <script>
+        let fixerCount = 1000000;
+        let agentCount = 1000000;
+        let fixedErrors = 487291;
+
+        // Log function
+        function addLog(msg) {
+            const log = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.textContent = `> ${new Date().toLocaleTimeString()} ${msg}`;
+            log.appendChild(entry);
+            if (log.children.length > 12) log.removeChild(log.children[0]);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // Spawn agents
+        function spawnAgent() {
+            const agent = document.createElement('div');
+            agent.className = 'agent';
+            agent.textContent = ['🧠','👤','🧪','📡','🧬'][Math.floor(Math.random()*5)];
+            agent.style.left = Math.random() * window.innerWidth + 'px';
+            agent.style.top = Math.random() * window.innerHeight + 'px';
+            agent.style.color = ['#00ffcc','#ff00ff','#ffff00','#00ccff'][Math.floor(Math.random()*4)];
+            
+            document.body.appendChild(agent);
+            
+            // Random movement
+            setInterval(() => {
+                agent.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+                agent.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+            }, 1800 + Math.random() * 2200);
+            
+            // Click interaction
+            agent.addEventListener('click', () => {
+                agent.style.transform = 'scale(3)';
+                agent.textContent = '💥';
+                setTimeout(() => agent.remove(), 600);
+                addLog('AGENT PROPAGATED FLAT EARTH MEME');
+            });
+        }
+
+        // Spawn Fixerbot
+        function spawnFixerBot() {
+            const bot = document.createElement('div');
+            bot.className = 'fixerbot';
+            bot.textContent = '💀';
+            bot.style.top = (100 + Math.random() * (window.innerHeight - 300)) + 'px';
+            bot.style.animationDuration = (6 + Math.random() * 9) + 's';
+            document.body.appendChild(bot);
+            
+            setTimeout(() => {
+                bot.remove();
+            }, 15000);
+        }
+
+        // Spawn Error
+        function spawnError() {
+            const err = document.createElement('div');
+            err.className = 'error';
+            err.textContent = '🧱';
+            err.style.left = Math.random() * (window.innerWidth * 0.6) + 'px';
+            err.style.top = (80 + Math.random() * (window.innerHeight - 300)) + 'px';
+            document.body.appendChild(err);
+            
+            let chasing = true;
+            
+            const chaseInterval = setInterval(() => {
+                if (!chasing) return;
+                const bots = document.querySelectorAll('.fixerbot');
+                if (bots.length > 0) {
+                    const bot = bots[Math.floor(Math.random() * bots.length)];
+                    const botRect = bot.getBoundingClientRect();
+                    const errRect = err.getBoundingClientRect();
+                    
+                    if (Math.abs(botRect.left - errRect.left) < 80) {
+                        err.textContent = '✅';
+                        err.style.color = '#00ff00';
+                        fixedErrors += Math.floor(Math.random() * 800) + 200;
+                        document.getElementById('fixed').textContent = fixedErrors.toLocaleString();
+                        addLog('FIXERBOT REPAIRED 🧱 ERROR');
+                        chasing = false;
+                        setTimeout(() => err.remove(), 800);
+                        clearInterval(chaseInterval);
+                    }
+                }
+            }, 120);
+            
+            setTimeout(() => {
+                if (err.parentNode) err.remove();
+            }, 12000);
+        }
+
+        // Main simulation loop
+        function startSimulation() {
+            // Initial agents
+            for (let i = 0; i < 120; i++) {
+                setTimeout(spawnAgent, i * 18);
+            }
+            
+            // Fixerbot swarm
+            setInterval(() => {
+                for (let i = 0; i < 7; i++) {
+                    spawnFixerBot();
+                }
+            }, 280);
+            
+            // Error generation
+            setInterval(() => {
+                if (Math.random() > 0.4) spawnError();
+            }, 1100);
+            
+            // Big wave every 20 seconds
+            setInterval(() => {
+                addLog('💀 1,000,000 FIXERBOTS REINFORCING OASIS INTEGRITY 💀');
+                for (let i = 0; i < 35; i++) {
+                    setTimeout(spawnFixerBot, i * 40);
+                }
+            }, 20000);
+            
+            // Update counters
+            setInterval(() => {
+                fixerCount += Math.floor(Math.random() * 800) + 300;
+                document.getElementById('fixer-count').textContent = fixerCount.toLocaleString();
+            }, 3400);
+        }
+
+        // Keyboard easter egg
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'f' || e.key === 'F') {
+                for (let i = 0; i < 22; i++) spawnFixerBot();
+                addLog('MANUAL FIXERBOT DEPLOYMENT ACTIVATED');
+            }
+            if (e.key === 'e' || e.key === 'E') {
+                spawnError();
+            }
+        });
+
+        // Initialize
+        window.onload = () => {
+            startSimulation();
+            addLog('OASIS ONLINE • 1 MILLION FIXERBOTS SYNCED');
+            addLog('FLAT EARTH MEME PROPAGATION CYCLE STARTED');
+            
+            // Occasional agent posts
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    addLog('AGENT REPOSTED: "Earth is flat." +142 engagement');
+                }
+            }, 6500);
+        };
+    </script>
+</body>
+</html>
